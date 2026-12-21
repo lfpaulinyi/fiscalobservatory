@@ -1,0 +1,344 @@
+/* V0.6: organização do painel fiscal e de dívida. */
+:root {
+  --debt-blue: #315d85;
+  --interest: #a97942;
+  --projection: #b85b4c;
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  max-width: 1640px;
+  padding: 22px 2.5vw 40px;
+}
+header {
+  padding: 16px max(2.5vw, 18px);
+}
+.hero {
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(28px, 3.2vw, 43px);
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.35fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.dashboard > .panel {
+  min-width: 0;
+  margin: 0;
+  padding: 15px;
+}
+.panel-top {
+  gap: 10px;
+  align-items: flex-start;
+}
+.dashboard .panel-top h2 {
+  font-size: 19px;
+}
+.dashboard select,
+.macro-header select {
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--navy);
+  padding: 6px 8px;
+  max-width: 100%;
+}
+.flow-switch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 48%;
+}
+.flow-switch button {
+  font-size: 11px;
+  padding: 5px 7px;
+}
+.fiscal-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+.fiscal-cards .card {
+  border: 0;
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 7px;
+  background: #f7f9fa;
+  box-shadow: none;
+  min-width: 0;
+}
+.fiscal-cards .card .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+  min-height: 26px;
+}
+.fiscal-cards .card .value {
+  font-size: clamp(13px, 1.32vw, 22px);
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+  margin: 3px 0;
+  line-height: 1.3;
+}
+.fiscal-cards .card .muted {
+  font-size: 10px;
+  line-height: 1.3;
+}
+.nominal-card {
+  border-left-color: var(--interest) !important;
+}
+.chart-scroll {
+  overflow: auto;
+  max-height: 590px;
+}
+.chart-scroll #chart {
+  min-width: 650px;
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.debt-panel {
+  display: flex;
+  flex-direction: column;
+}
+.debt-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.debt-value {
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 750;
+  letter-spacing: -1.4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.18;
+  color: var(--debt-blue);
+}
+#projectionValue {
+  color: var(--projection);
+}
+.debt-plot {
+  min-width: 0;
+  width: 100%;
+}
+.debt-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0 10px;
+}
+.legend-item {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.legend-line {
+  width: 25px;
+  height: 0;
+  border-top: 3px solid var(--debt-blue);
+}
+.legend-line.dashed {
+  border-top: 3px dashed #99a6b6;
+}
+.legend-line.scenario {
+  border-top: 3px dashed var(--projection);
+}
+.compact {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 11px;
+}
+.chart-note {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 18px;
+}
+.indicator-grid .card {
+  padding: 14px 18px;
+}
+.indicator-grid .value {
+  font-size: 27px;
+  margin: 2px 0;
+  line-height: 1.2;
+}
+.indicator-grid a {
+  font-size: 11px;
+  text-decoration: none;
+  color: #527387;
+}
+.indicator-grid .muted {
+  font-size: 12px;
+}
+.macro-controls {
+  border: 1px solid #b8cdd7;
+  background: #f4f8fa;
+  border-radius: 9px;
+  padding: 16px;
+  margin: 15px 0;
+}
+.macro-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.macro-header label {
+  font-size: 12px;
+  display: block;
+}
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.macro-grid .slider-row {
+  border: 0;
+  padding: 8px 0;
+}
+.macro-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#simulator .balance-gauge {
+  z-index: 7;
+}
+body.scenario-mode #debtPanel {
+  border-color: #d6b57b;
+}
+@media (min-width: 1000px) and (min-height: 650px) {
+  /* A compactação mantém os dois gráficos enquanto as barras são roladas. */
+  body.simulation-on .dashboard {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 5px 0;
+    background: var(--bg);
+    box-shadow: 0 7px 12px #173d5310;
+  }
+  body.simulation-on .dashboard .chart-scroll {
+    max-height: min(28vh, 270px);
+  }
+  body.simulation-on .debt-plot svg {
+    max-height: min(27vh, 250px);
+  }
+  body.simulation-on #simulator .balance-gauge {
+    position: static;
+  }
+  body.simulation-on .dashboard {
+    max-height: 58vh;
+    overflow: auto;
+  }
+  body.simulation-on .dashboard .panel {
+    padding: 10px 13px;
+  }
+  body.simulation-on .fiscal-cards {
+    margin: 5px 0;
+  }
+  body.simulation-on .dashboard .chart-note,
+  body.simulation-on .dashboard .compact {
+    font-size: 10px;
+  }
+  body.simulation-on .debt-metrics {
+    margin: 3px 0;
+  }
+  body.simulation-on .debt-value {
+    font-size: 25px;
+  }
+}
+@media (max-width: 999px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  .debt-plot svg {
+    max-height: 330px;
+  }
+  .fiscal-cards .card .value {
+    font-size: clamp(14px, 2.6vw, 22px);
+  }
+  .flow-panel .chart-scroll {
+    max-height: 560px;
+  }
+  .macro-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    padding: 16px 10px 30px;
+  }
+  .dashboard > .panel {
+    padding: 12px;
+  }
+  .panel-top {
+    flex-direction: column;
+  }
+  .flow-switch {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .fiscal-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .indicator-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .indicator-grid .card {
+    padding: 11px 14px;
+  }
+  .indicator-grid .value {
+    font-size: 23px;
+  }
+}
+
+/* Fonte única do Sankey e navegação discreta do rodapé. */
+.flow-source {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.footer-content {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.footer-content p {
+  margin: 5px 0 0;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}

@@ -1,0 +1,111 @@
+/* Página técnica independente: mesma identidade, leitura confortável. */
+.methodology-page {
+  width: min(100%, 1050px);
+  padding: 24px clamp(16px, 4vw, 36px) 35px;
+}
+.method-nav {
+  margin-bottom: 18px;
+}
+.back-link {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--navy);
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+.method-hero {
+  margin-bottom: 22px;
+}
+.method-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.method-hero p {
+  margin: 6px 0;
+}
+.method-edition {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.method-article .panel,
+.method-audit {
+  padding: clamp(16px, 3vw, 28px);
+  margin: 0 0 14px;
+}
+.method-article h2,
+.method-audit h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+.method-article h3 {
+  font-size: 16px;
+  margin: 20px 0 8px;
+}
+.method-article p,
+.method-audit p {
+  margin: 8px 0 12px;
+  max-width: 88ch;
+}
+.method-article ul {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+}
+.method-article li {
+  margin: 4px 0;
+}
+.source-links {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.formula-block {
+  border: 1px solid var(--line);
+  border-left: 3px solid #398978;
+  background: #f5f9fa;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-variant-numeric: tabular-nums;
+}
+.formula-block p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.audit-wrap {
+  overflow-x: auto;
+}
+.audit-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.audit-table th,
+.audit-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.audit-table th:last-child,
+.audit-table td:last-child {
+  text-align: right;
+}
+.audit-table .subtotal {
+  background: #f4f7f8;
+  font-weight: 650;
+}
+.audit-table .result {
+  background: #eef5f2;
+  font-weight: 750;
+}
+.audit-table .numeric {
+  white-space: nowrap;
+}
+.method-bottom {
+  margin-top: 24px;
+}

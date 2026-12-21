@@ -1,0 +1,4 @@
+﻿id;valor;data_referencia;unidade;fonte;url
+selic;13,75;18/12/2026;% a.a.;BCB SGS 432;https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom
+ctb;32,4;2025;% PIB;STN — estimativa CTB governo geral;https://www.tesourotransparente.gov.br/publicacoes/carga-tributaria-do-governo-geral/2025/114
+fx;5,6807;18/12/2026;BRL/USD;BCB SGS 1;https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario

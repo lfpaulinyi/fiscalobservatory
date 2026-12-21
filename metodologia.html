@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fontes, conceitos e metodologia de cálculo do Fiscal Observatory."
+    />
+    <title>Metodologia e fontes | Fiscal Observatory</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/metodologia.css" />
+  </head>
+  <body>
+    <!-- A mesma identidade visual do painel, sem ícone decorativo. -->
+    <header>
+      <div class="brand">
+        <div>
+          <strong>FISCAL OBSERVATORY</strong>
+          <small data-m="brand">FINANÇAS PÚBLICAS · BRASIL</small>
+        </div>
+      </div>
+      <div class="language-buttons">
+        <button id="pt" aria-pressed="true" type="button">🇧🇷 PT</button>
+        <button id="en" aria-pressed="false" type="button">🇬🇧 EN</button>
+        <button id="hu" aria-pressed="false" type="button">🇭🇺 HU</button>
+      </div>
+    </header>
+    <main class="methodology-page">
+      <nav class="method-nav" aria-label="Dashboard">
+        <a class="back-link" data-back href="index.html" data-m="back"
+          >← Voltar ao painel</a
+        >
+      </nav>
+      <div class="method-hero">
+        <h1 data-m="title">Metodologia e fontes</h1>
+        <p class="muted" data-m="intro">
+          Como os dados fiscais são organizados, conciliados e usados nas
+          simulações.
+        </p>
+        <p class="method-edition" data-m="edition">
+          Versão 0.6 · Base fiscal: outubro de 2026
+        </p>
+      </div>
+
+      <!-- Os três textos completos são mantidos no HTML para leitura e revisão. -->
+      <article class="method-article" data-language="pt" lang="pt-BR">
+        <section class="panel">
+          <h2>1. Escopo e fontes</h2>
+          <p>
+            O Fiscal Observatory é um projeto independente de informação e
+            educação fiscal. O painel combina a visão das receitas e despesas
+            primárias do Governo Central, publicada pelo Tesouro Nacional (RTN),
+            com os resultados e a dívida publicados pelo Banco Central do Brasil
+            (BCB). Não representa todo o orçamento federal nem todos os entes da
+            Federação.
+          </p>
+          <h3>Tesouro Nacional — Resultado do Tesouro Nacional (RTN)</h3>
+          <ul>
+            <li>
+              <strong>Tabela 1.2:</strong> resultado primário mensal a preços
+              correntes, em R$ milhões. É a base das rubricas do Sankey e do
+              simulador.
+            </li>
+            <li>
+              <strong>Tabela 1.2-A:</strong> série mensal ajustada pelo IPCA, a
+              preços de outubro de 2026. É utilizada na visualização histórica
+              em valores reais.
+            </li>
+          </ul>
+          <p>
+            Recorte desta versão: janeiro de 2020 a outubro de 2026, edição do
+            RTN publicada em 27/11/2026. Os subtotais de controle são
+            preservados. As rubricas informativas exibidas nas séries históricas
+            não são somadas novamente às despesas.
+          </p>
+          <p class="source-links">
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/10"
+              target="_blank"
+              rel="noopener"
+              >Boletim RTN — outubro de 2026</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/ckan/dataset/ab56485b-9c40-4efb-8563-9ce3e1973c4b/resource/527ccdb1-3059-42f3-bf23-b5e3ab4c6dc6/download/seriehistoricaout26.xlsx"
+              target="_blank"
+              rel="noopener"
+              >Planilha histórica oficial (XLSX)</a
+            >
+          </p>
+          <h3>Banco Central — Sistema Gerenciador de Séries Temporais (SGS)</h3>
+          <p>
+            Dados mensais de dezembro de 2006 a outubro de 2026, consultados em
+            19/12/2026. As séries de fluxos fiscais referem-se ao Governo
+            Federal e Banco Central. A dívida bruta possui abrangência
+            diferente.
+          </p>
+          <ul class="series-list">
+            <li>
+              <strong>4606:</strong> juros nominais, fluxo mensal em R$ milhões.
+            </li>
+            <li>
+              <strong>4639:</strong> resultado primário, fluxo mensal em R$
+              milhões.
+            </li>
+            <li>
+              <strong>4573:</strong> resultado nominal, fluxo mensal em R$
+              milhões.
+            </li>
+            <li>
+              <strong>4468 / 4503:</strong> dívida líquida federal + BCB,
+              estoque em R$ milhões e proporção do PIB, respectivamente.
+            </li>
+            <li>
+              <strong>13762:</strong> dívida bruta do governo geral, em % do
+              PIB.
+            </li>
+            <li>
+              <strong>4382:</strong> PIB nominal acumulado em 12 meses, em R$
+              milhões.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://www3.bcb.gov.br/sgspub/"
+              target="_blank"
+              rel="noopener"
+              >Consultar séries pelo código SGS</a
+            >
+            ·
+            <a
+              href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais"
+              target="_blank"
+              rel="noopener"
+              >Estatísticas fiscais e metodologia do BCB</a
+            >
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>2. Resultado fiscal e conciliação RTN–BCB</h2>
+          <p>
+            O RTN apura as receitas e despesas primárias acima da linha. As
+            transferências por repartição de receitas são deduzidas da receita
+            total. O BCB apura as necessidades de financiamento abaixo da linha;
+            seus juros nominais são apropriados por competência, não
+            necessariamente pagos no mesmo período.
+          </p>
+          <div class="formula-block">
+            <p>
+              <strong>Receita líquida</strong> = receita total − transferências
+            </p>
+            <p>
+              <strong>Primário RTN</strong> = receita líquida − despesas
+              primárias
+            </p>
+            <p>
+              <strong>Ajuste metodológico</strong> = primário BCB − primário RTN
+              oficial
+            </p>
+            <p>
+              <strong>Resultado nominal</strong> = primário RTN + ajuste − juros
+              nominais
+            </p>
+          </div>
+          <p>
+            Adotamos superávit positivo e déficit negativo. As séries de
+            resultado 4639 e 4573 registram a convenção inversa, por isso seus
+            sinais são invertidos. A série 4573 serve como conferência do
+            resultado nominal calculado; pequenas diferenças de arredondamento
+            são admitidas.
+          </p>
+          <p>
+            O ajuste metodológico explicita a diferença entre as apurações, não
+            é uma rubrica de despesa identificada. Se negativo, aparece no lado
+            de destinação; se positivo, aumenta os recursos considerados na
+            conciliação. O déficit nominal é mostrado como necessidade de
+            financiamento, não como arrecadação. A amortização e o
+            refinanciamento do principal não são somados aos juros nem ao
+            déficit nominal.
+          </p>
+          <p>
+            O Sankey agrega exclusivamente a base nominal do período
+            selecionado. As rubricas negativas são representadas como
+            compensações no lado oposto. Subtotais e seus componentes não são
+            somados duas vezes.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>3. Período e séries históricas</h2>
+          <p>
+            O usuário escolhe mês isolado, acumulado no ano, últimos 12 meses ou
+            ano civil encerrado. Os fluxos são somas dos meses efetivamente
+            observados. Não se multiplica um mês por doze. O gráfico temporal
+            usa a tabela 1.2 em preços correntes ou a 1.2-A em preços
+            constantes; permanece oficial mesmo durante a simulação.
+          </p>
+          <p>
+            Valores monetários são armazenados em R$ milhões e apresentados em
+            R$ bilhões. A dívida, por sua vez, é um estoque na data final, não
+            uma soma de observações mensais. Indicadores e séries históricas
+            podem ter datas de referência distintas.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>4. Dívida pública</h2>
+          <p>
+            <strong>Dívida líquida federal + BCB:</strong> posição financeira
+            líquida, descontados os ativos financeiros considerados na
+            metodologia. É a referência da projeção porque seu perímetro é mais
+            próximo dos fluxos fiscais utilizados.
+          </p>
+          <p>
+            <strong>Dívida bruta do governo geral:</strong> obrigações
+            financeiras dos governos federal, estaduais e municipais, incluindo
+            as operações compromissadas do BCB com títulos públicos. É exibida
+            apenas para consulta histórica. Não é possível obter os ativos
+            públicos subtraindo diretamente as duas séries, pois suas
+            abrangências são diferentes.
+          </p>
+          <p>
+            Uma queda da relação dívida/PIB não significa necessariamente
+            redução da dívida em reais.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>5. Simulador e projeções</h2>
+          <p>
+            As barras modificam valores de arrecadação e despesas primárias, não
+            alíquotas legais. Os repasses marginais de IR e IPI são hipóteses
+            ajustáveis; não constituem uma reprodução automática das regras de
+            repartição. Os dados históricos permanecem inalterados e o ajuste
+            RTN–BCB e os juros observados do período permanecem fixos no cálculo
+            nominal simulado.
+          </p>
+          <p>
+            Para a trajetória da dívida, as alterações são reaplicadas aos
+            últimos 12 meses observados até a data final e adicionadas ao
+            resultado primário de referência BCB. Assume-se que o resultado
+            primário como proporção do PIB se mantém constante no horizonte.
+          </p>
+          <div class="formula-block">
+            <p><strong>g = (1 + g<sub>real</sub>) × (1 + δ) − 1</strong></p>
+            <p>
+              <strong
+                >d<sub>t+1</sub> = [(1 + i) / (1 + g)] × d<sub>t</sub> − p<sub
+                  >t+1</sub
+                ></strong
+              >
+            </p>
+          </div>
+          <p>
+            Onde d = dívida líquida/PIB; i = custo efetivo nominal da dívida; g
+            = crescimento nominal do PIB; δ = deflator do PIB; p = resultado
+            primário/PIB, positivo em superávit. Na equação, taxas são frações e
+            d e p têm a mesma unidade.
+          </p>
+          <p>
+            As hipóteses iniciais são crescimento real anual de 2% e deflator de
+            4%. O custo nominal inicial é aproximado pelos juros BCB acumulados
+            em 12 meses divididos pelo estoque líquido no início do período; não
+            é a meta Selic. O modo Advanced permite modificar esses parâmetros e
+            o horizonte (5, 10 ou 20 anos).
+          </p>
+          <p>
+            A linha contínua representa dados observados. As linhas tracejadas
+            são projeções condicionadas às hipóteses: cenário-base e cenário
+            modificado. Não são previsões oficiais. O modelo é parcial e não
+            contempla ajustes patrimoniais, alterações de composição da dívida,
+            respostas comportamentais, elasticidades tributárias, restrições
+            legais ou interação macroeconômica endógena.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>6. Indicadores e atualização</h2>
+          <ul>
+            <li>
+              <strong>Selic:</strong> meta BCB, SGS 432; não é o custo efetivo
+              da dívida.
+            </li>
+            <li>
+              <strong>Carga tributária:</strong> estimativa STN para o governo
+              geral em 2025, % do PIB; abrange as três esferas e não é projetada
+              pelo simulador.
+            </li>
+            <li>
+              <strong>Câmbio:</strong> dólar comercial de venda, SGS 1, em
+              R$/US$. Indicador de contexto, não altera o modelo nem converte os
+              valores fiscais desta versão.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom"
+              target="_blank"
+              rel="noopener"
+              >Selic</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/carga-tributaria-do-governo-geral/2025/114"
+              target="_blank"
+              rel="noopener"
+              >Carga tributária</a
+            >
+            ·
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario"
+              target="_blank"
+              rel="noopener"
+              >Câmbio</a
+            >
+          </p>
+          <p>
+            As bases são armazenadas em CSV e atualizadas mediante conferência
+            das publicações, validação das rubricas e conciliação fiscal. O
+            projeto ainda não consulta as APIs ao abrir a página. As séries
+            oficiais estão sujeitas a revisões e cada indicador informa a sua
+            própria data.
+          </p>
+        </section>
+      </article>
+
+      <article class="method-article" data-language="en" lang="en" hidden>
+        <section class="panel">
+          <h2>1. Scope and sources</h2>
+          <p>
+            Fiscal Observatory is an independent fiscal information and
+            education project. The dashboard combines central-government primary
+            revenue and expenditure from Brazil's National Treasury (RTN) with
+            fiscal balances and debt statistics from the Central Bank of Brazil
+            (BCB). It does not cover the entire federal budget or all levels of
+            government.
+          </p>
+          <h3>National Treasury — Central Government Fiscal Balance (RTN)</h3>
+          <ul>
+            <li>
+              <strong>Table 1.2:</strong> monthly primary balance at current
+              prices in BRL million. Basis for the Sankey and the simulator.
+            </li>
+            <li>
+              <strong>Table 1.2-A:</strong> monthly series adjusted for the IPCA
+              consumer price index, at October 2026 prices. Used in the real
+              historical chart.
+            </li>
+          </ul>
+          <p>
+            This release covers January 2020 to October 2026, using the RTN
+            release published on 27 November 2026. Official control totals are
+            retained. Informational items in the historical series are not added
+            again to expenditure.
+          </p>
+          <p class="source-links">
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/10"
+              target="_blank"
+              rel="noopener"
+              >October 2026 RTN report</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/ckan/dataset/ab56485b-9c40-4efb-8563-9ce3e1973c4b/resource/527ccdb1-3059-42f3-bf23-b5e3ab4c6dc6/download/seriehistoricaout26.xlsx"
+              target="_blank"
+              rel="noopener"
+              >Official historical workbook (XLSX)</a
+            >
+          </p>
+          <h3>Central Bank — Time Series Management System (SGS)</h3>
+          <p>
+            Monthly data from December 2006 to October 2026, retrieved on 19
+            December 2026. The flow series cover the federal government and
+            central bank. Gross debt has a different institutional scope.
+          </p>
+          <ul class="series-list">
+            <li>
+              <strong>4606:</strong> nominal interest, monthly flow in BRL
+              million.
+            </li>
+            <li>
+              <strong>4639:</strong> primary balance, monthly flow in BRL
+              million.
+            </li>
+            <li>
+              <strong>4573:</strong> nominal balance, monthly flow in BRL
+              million.
+            </li>
+            <li>
+              <strong>4468 / 4503:</strong> federal government + BCB net debt,
+              stock in BRL million and share of GDP, respectively.
+            </li>
+            <li>
+              <strong>13762:</strong> general government gross debt, % of GDP.
+            </li>
+            <li>
+              <strong>4382:</strong> nominal GDP over the preceding 12 months,
+              in BRL million.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://www3.bcb.gov.br/sgspub/"
+              target="_blank"
+              rel="noopener"
+              >Search series by SGS code</a
+            >
+            ·
+            <a
+              href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais"
+              target="_blank"
+              rel="noopener"
+              >BCB fiscal statistics and methodology</a
+            >
+          </p>
+        </section>
+        <section class="panel">
+          <h2>2. Fiscal balances and RTN–BCB reconciliation</h2>
+          <p>
+            The Treasury measures primary flows above the line. Revenue-sharing
+            transfers are deducted from gross revenue. The BCB measures
+            financing requirements below the line; nominal interest is accrued,
+            rather than necessarily paid, in the period.
+          </p>
+          <div class="formula-block">
+            <p><strong>Net revenue</strong> = gross revenue − transfers</p>
+            <p>
+              <strong>RTN primary balance</strong> = net revenue − primary
+              expenditure
+            </p>
+            <p>
+              <strong>Adjustment</strong> = BCB primary balance − official RTN
+              primary balance
+            </p>
+            <p>
+              <strong>Nominal balance</strong> = RTN primary balance +
+              adjustment − nominal interest
+            </p>
+          </div>
+          <p>
+            Surpluses are positive and deficits negative. BCB balance series
+            4639 and 4573 use the opposite sign convention; their signs are
+            reversed. Series 4573 serves as a cross-check on the calculated
+            nominal balance, allowing small rounding differences.
+          </p>
+          <p>
+            The methodological adjustment makes the difference between the two
+            primary balances explicit; it is not an identified expenditure item.
+            A negative adjustment is shown on the allocation side; a positive
+            adjustment on the resources side. A nominal deficit is a financing
+            need, not tax revenue. Principal repayments and refinancing are not
+            added to interest or the nominal deficit.
+          </p>
+          <p>
+            The Sankey uses current-price data for the selected period. Negative
+            items are represented as offsets on the opposite side; subtotals and
+            their components are not double-counted.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>3. Periods and historical series</h2>
+          <p>
+            Choose an individual month, year to date, trailing 12 months or a
+            closed calendar year. Flows are sums of actual monthly observations,
+            not annual extrapolations. The historical chart uses table 1.2 for
+            current prices or table 1.2-A for constant prices; it remains
+            official during simulations.
+          </p>
+          <p>
+            Amounts are stored in BRL million and displayed in BRL billion. Debt
+            is a stock at the end date, not a sum of monthly observations. The
+            indicators and fiscal series may have different reference dates.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>4. Public debt</h2>
+          <p>
+            <strong>Federal government + BCB net debt:</strong> a net financial
+            position after deducting the financial assets included in the BCB
+            methodology. This is the projection reference, as its institutional
+            scope is closer to the fiscal flows used in the model.
+          </p>
+          <p>
+            <strong>General government gross debt:</strong> liabilities of
+            federal, state and municipal governments, including BCB repurchase
+            operations with public securities. Available as historical data
+            only. The two series cannot be subtracted to measure public assets
+            because their institutional coverage differs.
+          </p>
+          <p>
+            A lower debt-to-GDP ratio does not necessarily imply lower nominal
+            debt.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>5. Simulator and projections</h2>
+          <p>
+            Sliders change primary revenue and expenditure amounts, not
+            statutory tax rates. Marginal IR and IPI revenue sharing is
+            adjustable and does not automatically reproduce the legal
+            distribution rules. Official data remain unchanged. Observed
+            interest and the RTN–BCB adjustment for the selected period remain
+            fixed in the simulated nominal balance.
+          </p>
+          <p>
+            For the debt projection, slider percentages are reapplied to the 12
+            actual months ending on the chosen date. The change is added to the
+            reference BCB primary balance. Its ratio to GDP is held constant
+            over the horizon.
+          </p>
+          <div class="formula-block">
+            <p><strong>g = (1 + g<sub>real</sub>) × (1 + δ) − 1</strong></p>
+            <p>
+              <strong
+                >d<sub>t+1</sub> = [(1 + i) / (1 + g)] × d<sub>t</sub> − p<sub
+                  >t+1</sub
+                ></strong
+              >
+            </p>
+          </div>
+          <p>
+            Here d = net debt/GDP; i = effective nominal debt cost; g = nominal
+            GDP growth; δ = GDP deflator; p = primary balance/GDP (positive for
+            a surplus). Rates are fractions and d and p use the same units.
+          </p>
+          <p>
+            Initial assumptions: annual real growth of 2% and a 4% GDP deflator.
+            The initial debt cost is approximated by trailing 12-month BCB
+            interest divided by the opening net debt stock, not the Selic
+            target. Advanced mode allows editing these assumptions and choosing
+            a 5-, 10- or 20-year horizon.
+          </p>
+          <p>
+            Solid lines show observed data; dashed lines are conditional
+            projections for a baseline and a modified scenario. These are not
+            official forecasts. The partial model excludes stock-flow
+            adjustments, changes in debt composition, behavioral responses, tax
+            elasticities, legal constraints and endogenous macroeconomic
+            feedback.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>6. Indicators and updates</h2>
+          <ul>
+            <li>
+              <strong>Selic:</strong> BCB target rate, SGS 432; not the
+              effective debt cost.
+            </li>
+            <li>
+              <strong>Tax burden:</strong> Treasury estimate for general
+              government in 2025, % of GDP; all three levels of government, not
+              projected by the simulator.
+            </li>
+            <li>
+              <strong>Exchange rate:</strong> USD selling rate, SGS 1, BRL/USD;
+              a contextual indicator, not used for fiscal-currency conversion or
+              projections in this release.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom"
+              target="_blank"
+              rel="noopener"
+              >Selic</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/carga-tributaria-do-governo-geral/2025/114"
+              target="_blank"
+              rel="noopener"
+              >Tax burden</a
+            >
+            ·
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario"
+              target="_blank"
+              rel="noopener"
+              >Exchange rate</a
+            >
+          </p>
+          <p>
+            Data are maintained in CSV files. Updates require checking official
+            releases, validating fiscal items and reconciling balances. The
+            dashboard does not fetch APIs on page load. Official series are
+            subject to revisions; each indicator displays its own date.
+          </p>
+        </section>
+      </article>
+
+      <article class="method-article" data-language="hu" lang="hu" hidden>
+        <section class="panel">
+          <h2>1. Hatókör és adatforrások</h2>
+          <p>
+            A Fiscal Observatory független, költségvetési tájékoztatási és
+            oktatási projekt. A felület a brazil államkincstár (RTN) központi
+            kormányzati elsődleges bevételeit és kiadásait a Brazil Központi
+            Bank (BCB) egyenleg- és adósságstatisztikáival kapcsolja össze. Nem
+            fedi le a teljes szövetségi költségvetést és az összes kormányzati
+            szintet.
+          </p>
+          <h3>
+            Államkincstár — a központi kormányzat költségvetési egyenlege (RTN)
+          </h3>
+          <ul>
+            <li>
+              <strong>1.2. táblázat:</strong> havi elsődleges egyenleg folyó
+              árakon, millió brazil reálban. A Sankey-diagram és a szimulátor
+              alapja.
+            </li>
+            <li>
+              <strong>1.2-A táblázat:</strong> IPCA fogyasztói árindexszel
+              korrigált havi idősor, 2026. októberi árakon. A reálértékű
+              történeti grafikon alapja.
+            </li>
+          </ul>
+          <p>
+            Az adatok 2020. január és 2026. október közötti időszakot fedik le,
+            a 2026. november 27-én közzétett RTN alapján. A hivatalos ellenőrző
+            összegek megmaradnak. A tájékoztató tételeket nem adjuk hozzá ismét
+            a kiadásokhoz.
+          </p>
+          <p class="source-links">
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/10"
+              target="_blank"
+              rel="noopener"
+              >RTN, 2026. október</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/ckan/dataset/ab56485b-9c40-4efb-8563-9ce3e1973c4b/resource/527ccdb1-3059-42f3-bf23-b5e3ab4c6dc6/download/seriehistoricaout26.xlsx"
+              target="_blank"
+              rel="noopener"
+              >Hivatalos idősor (XLSX)</a
+            >
+          </p>
+          <h3>Központi bank — Idősor-kezelő rendszer (SGS)</h3>
+          <p>
+            Havi adatok 2006. december és 2026. október között, letöltve 2026.
+            december 19-én. A folyó pénzügyi adatok a szövetségi kormányra és a
+            központi bankra vonatkoznak; a bruttó adósság hatóköre eltérő.
+          </p>
+          <ul class="series-list">
+            <li>
+              <strong>4606:</strong> nominális kamatok, havi összeg, millió BRL.
+            </li>
+            <li>
+              <strong>4639:</strong> elsődleges egyenleg, havi összeg, millió
+              BRL.
+            </li>
+            <li>
+              <strong>4573:</strong> nominális egyenleg, havi összeg, millió
+              BRL.
+            </li>
+            <li>
+              <strong>4468 / 4503:</strong> szövetségi kormány és BCB nettó
+              adósságállománya millió BRL-ben, illetve a GDP arányában.
+            </li>
+            <li>
+              <strong>13762:</strong> az államháztartás bruttó adóssága, a GDP
+              százalékában.
+            </li>
+            <li>
+              <strong>4382:</strong> az előző 12 hónap nominális GDP-je, millió
+              BRL.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://www3.bcb.gov.br/sgspub/"
+              target="_blank"
+              rel="noopener"
+              >Idősorok keresése SGS-kóddal</a
+            >
+            ·
+            <a
+              href="https://www.bcb.gov.br/estatisticas/estatisticasfiscais"
+              target="_blank"
+              rel="noopener"
+              >BCB költségvetési statisztikák</a
+            >
+          </p>
+        </section>
+        <section class="panel">
+          <h2>2. Költségvetési egyenleg és az RTN–BCB egyeztetése</h2>
+          <p>
+            Az RTN a bevételek és kiadások alapján, a vonal feletti módszerrel
+            számítja az elsődleges egyenleget. A bevételmegosztási transzfereket
+            levonja a bruttó bevételből. A BCB a finanszírozási igényt a vonal
+            alatti módszerrel méri; a nominális kamatokat eredményszemléletben
+            számolja el, nem feltétlenül a kifizetéskor.
+          </p>
+          <div class="formula-block">
+            <p><strong>Nettó bevétel</strong> = bruttó bevétel − transzferek</p>
+            <p>
+              <strong>RTN elsődleges egyenleg</strong> = nettó bevétel −
+              elsődleges kiadások
+            </p>
+            <p>
+              <strong>Korrekció</strong> = BCB elsődleges egyenleg − hivatalos
+              RTN elsődleges egyenleg
+            </p>
+            <p>
+              <strong>Nominális egyenleg</strong> = RTN elsődleges egyenleg +
+              korrekció − nominális kamatok
+            </p>
+          </div>
+          <p>
+            A többlet pozitív, a hiány negatív. A BCB 4639 és 4573 egyenlegsorai
+            fordított előjelet használnak; ezért előjelüket megfordítjuk. A
+            4573. sor a számított nominális egyenleg ellenőrzésére szolgál; kis
+            kerekítési eltérések megengedettek.
+          </p>
+          <p>
+            A módszertani korrekció a két elsődleges egyenleg közötti különbség,
+            nem önálló kiadási tétel. Negatív értéknél a felhasználási,
+            pozitívnál a forrásoldalon jelenik meg. A nominális hiány
+            finanszírozási igény, nem adóbevétel. A tőketörlesztés és a
+            refinanszírozás nem adódik hozzá a kamatokhoz vagy a nominális
+            hiányhoz.
+          </p>
+          <p>
+            A Sankey a kiválasztott időszak folyó áras adatait használja. A
+            negatív tételek az ellenoldalon jelennek meg; a részösszegek és
+            altételeik nem szerepelnek kétszer.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>3. Időszakok és történeti idősorok</h2>
+          <p>
+            Választható egy hónap, év elejétől halmozott adat, az utolsó 12
+            hónap vagy lezárt naptári év. Az összegek tényleges havi
+            megfigyelésekből származnak, nem évesített becslések. A történeti
+            grafikon az 1.2. táblázat folyó áras vagy az 1.2-A táblázat
+            változatlan áras adatait használja, és a szimuláció alatt is
+            hivatalos marad.
+          </p>
+          <p>
+            Az összegeket millió BRL-ben tároljuk és milliárd BRL-ben jelenítjük
+            meg. Az adósság az időszak végén fennálló állomány, nem a havi
+            értékek összege. Az egyes mutatók referencia-időpontjai eltérhetnek.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>4. Államadósság</h2>
+          <p>
+            <strong>Szövetségi kormány és BCB nettó adóssága:</strong> a
+            módszertanban figyelembe vett pénzügyi eszközökkel csökkentett nettó
+            pozíció. A szimuláció ezt használja, mert hatóköre közelebb áll a
+            modell költségvetési pénzáramaihoz.
+          </p>
+          <p>
+            <strong>Az államháztartás bruttó adóssága:</strong> a szövetségi,
+            tagállami és önkormányzati kötelezettségek, beleértve a BCB
+            állampapírokkal folytatott visszavásárlási ügyleteit. Csak történeti
+            nézetben érhető el. Az eltérő intézményi hatókör miatt a két sor
+            különbsége nem egyenlő a pénzügyi eszközök értékével.
+          </p>
+          <p>
+            Az adósság/GDP arány csökkenése nem feltétlenül jelenti a nominális
+            adósság csökkenését.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>5. Szimulátor és feltételes előrejelzés</h2>
+          <p>
+            A csúszkák az elsődleges bevételek és kiadások összegét módosítják,
+            nem a jogszabályi adókulcsokat. Az IR és IPI adóbevételek
+            határértékű megosztása módosítható feltevés, nem a jogi szabályok
+            automatikus leképezése. A hivatalos adatok változatlanok. A
+            kiválasztott időszak megfigyelt kamatai és RTN–BCB korrekciója
+            rögzített marad a szimulált nominális egyenlegben.
+          </p>
+          <p>
+            Az adósságpálya az utolsó 12 tényleges hónap adataira alkalmazza a
+            változtatásokat, és azok hatását a kiinduló BCB elsődleges
+            egyenleghez adja. Feltételezi, hogy az elsődleges egyenleg GDP-hez
+            viszonyított aránya állandó.
+          </p>
+          <div class="formula-block">
+            <p><strong>g = (1 + g<sub>reál</sub>) × (1 + δ) − 1</strong></p>
+            <p>
+              <strong
+                >d<sub>t+1</sub> = [(1 + i) / (1 + g)] × d<sub>t</sub> − p<sub
+                  >t+1</sub
+                ></strong
+              >
+            </p>
+          </div>
+          <p>
+            d = nettó adósság/GDP; i = az adósság effektív nominális költsége; g
+            = nominális GDP-növekedés; δ = GDP-deflátor; p = elsődleges
+            egyenleg/GDP (többlet esetén pozitív). A ráták törtként szerepelnek,
+            d és p azonos mértékegységű.
+          </p>
+          <p>
+            Alapfeltevés: évi 2% reálnövekedés, 4% GDP-deflátor. A kiinduló
+            adósságköltséget az utolsó 12 hónap kamatainak és az időszak eleji
+            nettó adósságállománynak a hányadosa közelíti; ez nem a Selic
+            célkamata. A részletes mód lehetővé teszi a feltevések és az 5, 10
+            vagy 20 éves időtáv módosítását.
+          </p>
+          <p>
+            A folytonos vonal megfigyelt adatokat, a szaggatott vonalak az alap-
+            és a módosított forgatókönyv feltételes pályáját jelzik. Ezek nem
+            hivatalos előrejelzések. A modell nem tartalmaz állományi
+            korrekciókat, az adósság összetételének változását, viselkedési
+            reakciókat, adórugalmasságot, jogi korlátokat vagy endogén
+            makrogazdasági visszacsatolást.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>6. Mutatók és adatfrissítés</h2>
+          <ul>
+            <li>
+              <strong>Selic:</strong> a BCB célkamata, SGS 432; nem az effektív
+              adósságköltség.
+            </li>
+            <li>
+              <strong>Adóterhelés:</strong> az államkincstár 2025. évi becslése,
+              a GDP százalékában, mindhárom kormányzati szintre; a szimulátor
+              nem vetíti előre.
+            </li>
+            <li>
+              <strong>Árfolyam:</strong> USD eladási árfolyam, SGS 1, BRL/USD;
+              háttérmutató, a jelenlegi verzióban nem alakítja át a
+              költségvetési adatokat és nem befolyásolja a modellt.
+            </li>
+          </ul>
+          <p class="source-links">
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom"
+              target="_blank"
+              rel="noopener"
+              >Selic</a
+            >
+            ·
+            <a
+              href="https://www.tesourotransparente.gov.br/publicacoes/carga-tributaria-do-governo-geral/2025/114"
+              target="_blank"
+              rel="noopener"
+              >Adóterhelés</a
+            >
+            ·
+            <a
+              href="https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario"
+              target="_blank"
+              rel="noopener"
+              >Árfolyam</a
+            >
+          </p>
+          <p>
+            Az adatokat CSV-fájlokban tároljuk. A frissítés előtt ellenőrizzük a
+            hivatalos közzétételeket, a tételeket és az egyenlegek összhangját.
+            Az oldal betöltésekor nem kér le API-adatokat. A hivatalos idősorok
+            módosulhatnak; minden mutató a saját dátumát jelzi.
+          </p>
+          <p class="muted">
+            A magyar szaknyelvi fordítás előzetes, szakmai lektorálásra vár.
+          </p>
+        </section>
+      </article>
+
+      <!-- Conferência reproduzível: usa os mesmos dados e a mesma função do painel. -->
+      <section class="panel method-audit">
+        <h2 data-m="auditTitle">7. Conferência dos valores de referência</h2>
+        <p class="muted" id="auditPeriod"></p>
+        <div id="auditTable" class="audit-wrap"></div>
+        <p data-m="auditNote">
+          O teste abaixo demonstra a identidade contábil e sua conciliação com o
+          BCB. A verificação de consistência não substitui a conferência da
+          fonte original.
+        </p>
+        <p class="source-links">
+          <a href="data/rtn-rubricas.csv" download>rtn-rubricas.csv</a> ·
+          <a href="data/rtn-mensal.csv" download>rtn-mensal.csv</a> ·
+          <a href="data/rtn-historico.csv" download>rtn-historico.csv</a> ·
+          <a href="data/bcb-mensal.csv" download>bcb-mensal.csv</a> ·
+          <a href="data/indicadores.csv" download>indicadores.csv</a>
+        </p>
+      </section>
+      <p class="method-bottom">
+        <a class="back-link" data-back href="index.html" data-m="back"
+          >← Voltar ao painel</a
+        >
+      </p>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div>
+          <strong>Fiscal Observatory · V0.6</strong>
+          <p data-m="footer">
+            Projeto independente · dados públicos, sem vínculo institucional.
+          </p>
+        </div>
+        <nav class="footer-links">
+          <span
+            ><span data-m="contact">Contato:</span>
+            <a href="mailto:contact@fiscalobservatory.org"
+              >contact@fiscalobservatory.org</a
+            ></span
+          >
+        </nav>
+      </div>
+    </footer>
+    <script src="data/rtn.js"></script>
+    <script src="data/bcb.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/metodologia.js"></script>
+  </body>
+</html>

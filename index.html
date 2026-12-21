@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Dados fiscais abertos e simulação de sustentabilidade fiscal do Governo Central."
+    />
+    <title>Fiscal Observatory | Brazil</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho e seleção de idioma: os textos vêm de js/translations.js. -->
+    <header>
+      <div class="brand">
+        <div>
+          <strong>FISCAL OBSERVATORY</strong
+          ><small data-t="brand">FINANÇAS PÚBLICAS · BRASIL</small>
+        </div>
+      </div>
+      <div>
+        <button id="pt" aria-pressed="true">🇧🇷 PT</button>
+        <button id="en" aria-pressed="false">🇬🇧 EN</button>
+        <button id="hu" aria-pressed="false">🇭🇺 HU</button>
+      </div>
+    </header>
+    <main>
+      <!-- Período de referência, status dos dados e acesso ao modo de simulação. -->
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-t="eyebrow">Governo Central · Brasil</div>
+          <h1 data-t="title">As contas do Brasil</h1>
+          <p class="muted" id="referencePeriod">
+            Janeiro a outubro de 2026 · Valores nominais · Resultado primário
+          </p>
+        </div>
+        <span id="status" class="status"></span>
+      </div>
+      <div class="reference-bar panel">
+        <div>
+          <label for="periodType" data-t="periodLabel"></label
+          ><select id="periodType"></select>
+        </div>
+        <div>
+          <label for="periodEnd" data-t="endLabel"></label
+          ><select id="periodEnd"></select>
+        </div>
+        <div>
+          <label data-t="modeLabel"></label>
+          <div class="mode-buttons">
+            <button
+              id="essential"
+              aria-pressed="true"
+              data-t="essential"
+            ></button
+            ><button
+              id="advanced"
+              aria-pressed="false"
+              data-t="advanced"
+            ></button>
+          </div>
+        </div>
+        <div class="reference-dates" id="referenceDates"></div>
+      </div>
+      <nav class="tabs" aria-label="Views / Visualizações / Nézetek">
+        <button data-view="overview" aria-pressed="true" data-t="overview">
+          Fluxos fiscais</button
+        ><button data-view="simulator" aria-pressed="false" data-t="simulator">
+          Simulador fiscal
+        </button>
+      </nav>
+      <div class="scenario-banner" id="scenarioBanner" hidden role="status">
+        <div>
+          <strong data-t="scenarioWarning"></strong
+          ><small data-t="scenarioNote"></small>
+        </div>
+        <button id="reset" class="reset-link" data-t="reset"></button>
+      </div>
+
+      <!-- Painel conjunto: dívida à esquerda, fluxos fiscais à direita.
+       Permanece no topo durante o modo simulação em telas largas. -->
+      <div id="dashboard" class="dashboard">
+        <section id="debtPanel" class="panel debt-panel">
+          <div class="panel-top">
+            <div>
+              <h2 data-t="debtTitle"></h2>
+              <p class="muted" id="debtSubtitle"></p>
+            </div>
+            <select id="debtType" aria-label="Debt series">
+              <option value="net" data-t="debtNet"></option>
+              <option value="gross" data-t="debtGross"></option>
+            </select>
+          </div>
+          <div class="debt-metrics">
+            <div>
+              <span class="eyebrow" id="debtLabel"></span>
+              <div class="debt-value" id="debtCurrent"></div>
+              <div class="muted" id="debtDate"></div>
+            </div>
+            <div id="projectionSummary" hidden>
+              <span class="eyebrow" id="projectionDate"></span>
+              <div class="debt-value" id="projectionValue"></div>
+              <div class="muted" id="projectionDelta"></div>
+            </div>
+          </div>
+          <div id="debtPlot" class="debt-plot" aria-live="polite"></div>
+          <div id="debtLegend" class="legend"></div>
+          <p class="muted compact" id="debtNote"></p>
+        </section>
+        <section id="overview" class="panel flow-panel">
+          <div class="panel-top">
+            <div>
+              <h2 data-t="where"></h2>
+              <p class="muted" id="flowSubtitle"></p>
+            </div>
+            <div class="flow-switch">
+              <span class="flow-source" data-t="flowRTN">RTN + juros BCB</span>
+              <button id="collapseAll" data-t="collapseAll"></button>
+            </div>
+          </div>
+          <!-- Quatro resultados fiscais; valores lidos da base, nunca do HTML. -->
+          <div id="fiscalCards" class="cards fiscal-cards">
+            <div class="card">
+              <div class="eyebrow" data-t="net"></div>
+              <div class="value green" id="net"></div>
+              <div class="muted" id="netbase"></div>
+            </div>
+            <div class="card">
+              <div class="eyebrow" data-t="spending"></div>
+              <div class="value ochre" id="expense"></div>
+              <div class="muted" id="expensebase"></div>
+            </div>
+            <div class="card">
+              <div class="eyebrow" data-t="balance"></div>
+              <div class="value" id="balance"></div>
+              <div class="muted" id="balancebase"></div>
+            </div>
+            <div class="card nominal-card">
+              <div class="eyebrow" data-t="nominalBalance"></div>
+              <div class="value" id="nominalBalance"></div>
+              <div class="muted" id="nominalBase"></div>
+            </div>
+          </div>
+          <div id="groupControls" class="group-controls"></div>
+          <div class="chart-scroll" id="flowScroll">
+            <svg id="chart" role="img" viewBox="0 0 1100 570"></svg>
+          </div>
+          <p class="muted chart-note" id="flowNote"></p>
+        </section>
+      </div>
+
+      <!-- Indicadores: cada observação é identificada por data e fonte próprias. -->
+      <section
+        class="indicator-grid"
+        id="indicators"
+        aria-label="Economic indicators"
+      ></section>
+
+      <section id="simulator" class="panel" hidden>
+        <div class="panel-top">
+          <div>
+            <h2 data-t="simtitle">Explore suas escolhas</h2>
+            <p class="muted" data-t="simsubtitle"></p>
+          </div>
+        </div>
+        <div class="balance-gauge" id="balanceGauge">
+          <div class="gauge-head">
+            <div>
+              <div class="eyebrow" id="gaugeTitle">Resultado primário</div>
+              <div class="gauge-mode" id="gaugeMode"></div>
+              <div class="gauge-period" id="gaugePeriod"></div>
+            </div>
+            <button
+              class="gauge-reset reset-link"
+              id="gaugeReset"
+              hidden
+              data-t="reset"
+            >
+              Restaurar dados oficiais
+            </button>
+          </div>
+          <div class="gauge-value" id="gaugeValue"></div>
+          <div
+            class="gauge-track"
+            id="gaugeTrack"
+            role="meter"
+            aria-valuemin="-100"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-labelledby="gaugeValue"
+          >
+            <div class="gauge-fill" id="gaugeFill"></div>
+            <div class="gauge-zero" aria-hidden="true"></div>
+            <div class="gauge-marker" id="gaugeMarker" aria-hidden="true"></div>
+          </div>
+          <div class="gauge-labels">
+            <div class="red">
+              <span data-t="gaugeDeficit">Déficit</span
+              ><small id="gaugeMin"></small>
+            </div>
+            <div>
+              <span data-t="gaugeEquilibrium">Equilíbrio</span><small>0</small>
+            </div>
+            <div class="green">
+              <span data-t="gaugeSurplus">Superávit</span
+              ><small id="gaugeMax"></small>
+            </div>
+          </div>
+          <div class="gauge-delta" id="gaugeDelta"></div>
+        </div>
+        <div class="callout" data-t="assumption"></div>
+        <!-- Controles macroeconômicos do cenário; aparecem no modo avançado. -->
+        <div id="macroControls" class="macro-controls" hidden>
+          <div class="macro-header">
+            <div>
+              <h2 data-t="macroTitle"></h2>
+              <p class="muted" data-t="macroNote"></p>
+            </div>
+            <div>
+              <label for="horizon" data-t="horizon"></label
+              ><select id="horizon">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+          </div>
+          <div class="macro-grid">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="macroGrowth" data-t="growth"></label
+                ><output id="macroGrowthValue"></output>
+              </div>
+              <input
+                type="range"
+                id="macroGrowth"
+                min="-3"
+                max="8"
+                step="0.25"
+                value="2"
+              />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="macroInflation" data-t="deflator"></label
+                ><output id="macroInflationValue"></output>
+              </div>
+              <input
+                type="range"
+                id="macroInflation"
+                min="0"
+                max="12"
+                step="0.25"
+                value="4"
+              />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="macroInterest" data-t="debtCost"></label
+                ><output id="macroInterestValue"></output>
+              </div>
+              <input
+                type="range"
+                id="macroInterest"
+                min="0"
+                max="30"
+                step="0.1"
+                value="10"
+              />
+            </div>
+          </div>
+          <div id="macroResults" class="macro-results"></div>
+        </div>
+        <p class="sim-mode-note" id="simModeNote"></p>
+        <div class="filter-row" id="advancedControls">
+          <button id="openGroups" data-t="openGroups"></button
+          ><button id="closeGroups" data-t="closeGroups"></button
+          ><span class="muted" data-t="treeHelp"></span>
+        </div>
+        <div class="grid2">
+          <div>
+            <h2 data-t="taxchanges"></h2>
+            <div id="taxSliders"></div>
+          </div>
+          <div>
+            <h2 data-t="expensechanges"></h2>
+            <div id="expenseSliders" class="spending"></div>
+            <h2 style="margin-top: 22px" data-t="sharingtitle"></h2>
+            <p class="muted" data-t="sharinghelp"></p>
+            <div id="shareSliders"></div>
+            <h2 style="margin-top: 22px" data-t="impact"></h2>
+            <div id="impact"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Séries fiscais históricas permanecem independentes dos cenários. -->
+      <section id="history" class="panel">
+        <h2 data-t="history"></h2>
+        <p class="muted" data-t="historyNote"></p>
+        <div class="history-controls">
+          <select id="historyMetric" aria-label="Indicator"></select
+          ><select id="historyPrices" aria-label="Price basis"></select>
+        </div>
+        <div class="history-meta">
+          <span class="muted" id="historyUnit"></span
+          ><strong id="historyLatest"></strong>
+        </div>
+        <div class="history-plot" id="historyPlot"></div>
+        <p class="muted" data-t="historicalOnly"></p>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div>
+          <strong>Fiscal Observatory · V0.6</strong>
+          <p data-t="footer"></p>
+        </div>
+        <nav class="footer-links" aria-label="Information">
+          <a
+            id="methodologyLink"
+            href="metodologia.html"
+            data-t="methodologyLink"
+            >Metodologia e fontes</a
+          >
+          <span
+            ><span data-t="contactLabel">Contato:</span>
+            <a href="mailto:contact@fiscalobservatory.org"
+              >contact@fiscalobservatory.org</a
+            ></span
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Dados gerados de CSV (scripts clássicos permitem uso por file://, sem servidor). -->
+    <script src="data/rtn.js"></script>
+    <script src="data/bcb.js"></script>
+    <script src="data/indicadores.js"></script>
+    <!-- Textos, cálculo fiscal/projeção e controle da interface. -->
+    <script src="js/translations.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

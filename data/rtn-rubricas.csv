@@ -1,0 +1,141 @@
+﻿id;pai;codigo_rtn;pt;en;hu;ajuste_arredondamento
+tax;;1.1;Receita administrada pela RFB;RFB-administered revenue;Az RFB által kezelt bevételek;0
+ii;tax;1.1.01;Imposto sobre a Importação;Import duty;Importvám;0
+ipi;tax;1.1.02;IPI;IPI (excise tax);IPI – ipari termékek adója;0
+ipif;ipi;1.1.02.1;IPI - Fumo;IPI - Tobacco;IPI – dohánytermékek;0
+ipib;ipi;1.1.02.2;IPI - Bebidas;IPI - Beverages;IPI – italok;0
+ipia;ipi;1.1.02.3;IPI - Automóveis;IPI - Vehicles;IPI – gépjárművek;0
+ipim;ipi;1.1.02.4;IPI - Vinculado à importação;IPI - Imports;IPI – import;0
+ipio;ipi;1.1.02.5;IPI - Outros;IPI - Other;IPI – egyéb;0
+ir;tax;1.1.03;Imposto sobre a Renda;Income tax;Jövedelemadó;0
+irpf;ir;1.1.03.1;IR - Pessoa Física;Individual income tax;Személyi jövedelemadó (IRPF);0
+irpj;ir;1.1.03.2;IR - Pessoa Jurídica;Corporate income tax;Társasági jövedelemadó (IRPJ);0
+irrf;ir;1.1.03.3;IR - Retido na fonte;Withholding income tax;Forrásadó (IRRF);0
+irrft;irrf;1.1.03.3.1;IRRF - Rendimentos do Trabalho;Withholding - Labour income;Forrásadó – munkajövedelem;0
+irrfc;irrf;1.1.03.3.2;IRRF - Rendimentos do Capital;Withholding - Capital income;Forrásadó – tőkejövedelem;0
+irrfe;irrf;1.1.03.3.3;IRRF - Residentes no Exterior;Withholding - Non-residents;Forrásadó – külföldi illetőségűek;0
+irrfo;irrf;1.1.03.3.4;IRRF - Outros Rendimentos;Withholding - Other income;Forrásadó – egyéb jövedelem;0
+iof;tax;1.1.04;IOF;IOF;IOF – pénzügyi műveletek adója;0
+cofins;tax;1.1.05;Cofins;Cofins;COFINS;0
+pis;tax;1.1.06;PIS/Pasep;PIS/Pasep;PIS/Pasep;0
+csll;tax;1.1.07;CSLL;CSLL;CSLL – társasági nyereséghez kapcsolódó járulék;0
+cpmf;tax;1.1.08;CPMF;CPMF;CPMF;0
+cide;tax;1.1.09;CIDE Combustíveis;CIDE fuels;CIDE – üzemanyagok;0
+otherTax;tax;1.1.10;Outras Receitas Administradas pela RFB;Other RFB-administered revenue;Egyéb RFB által kezelt bevételek;0
+incentives;;1.2;Incentivos Fiscais;Tax incentives (RTN line);Adóösztönzők;0
+social;;1.3;Arrecadação Líquida para o RGPS;Net RGPS revenue;Az RGPS nettó bevételei;0
+urbanRev;social;1.3.1;Urbana;Urban;Városi társadalombiztosítási bevételek;0
+ruralRev;social;1.3.2;Rural;Rural;Vidéki társadalombiztosítási bevételek;0
+other;;1.4;Receitas Não Administradas pela RFB;Non-RFB-administered revenue;Az RFB által nem kezelt bevételek;0
+concessions;other;1.4.1;Concessões e Permissões;Concessions and licences;Koncessziók és engedélyek;0
+dividends;other;1.4.2;Dividendos e Participações;Dividends and equity income;Osztalékok és részesedések;0
+bb;dividends;1.4.2.1;Banco do Brasil;Banco do Brasil;Banco do Brasil;0
+bnb;dividends;1.4.2.2;BNB;BNB;BNB;0
+bndes;dividends;1.4.2.3;BNDES;BNDES;BNDES;0
+caixa;dividends;1.4.2.4;Caixa;Caixa;Caixa;0
+correios;dividends;1.4.2.5;Correios;Correios;Correios;0
+eletro;dividends;1.4.2.6;Eletrobrás;Eletrobrás;Eletrobras;0
+irb;dividends;1.4.2.7;IRB;IRB;IRB;0
+petro;dividends;1.4.2.8;Petrobras;Petrobras;Petrobras;0
+divother;dividends;1.4.2.9;Demais dividendos;Other dividends;Egyéb osztalékok;0
+civilContrib;other;1.4.3;Contribuição ao Plano de Seguridade Social do Servidor;Civil service social security contributions;Közszolgálati társadalombiztosítási járulék;0
+resourcesRev;other;1.4.4;Exploração de Recursos Naturais;Natural resource revenue;Természeti erőforrásokból származó bevételek;0
+ownRev;other;1.4.5;Receitas Próprias (fontes 50, 81 e 82);Own-source revenue (50, 81, 82);Saját bevételek (50, 81, 82);0
+educationRev;other;1.4.6;Contribuição do Salário Educação;Education payroll contribution;Oktatási bérjárulék;0
+fgtsRev;other;1.4.7;Complemento para o FGTS;FGTS supplement;FGTS-kiegészítés;0
+otherRev;other;1.4.8;Demais Receitas;Other revenue;Egyéb bevételek;0
+transfer;;2.;Transferências por repartição de receita;Revenue-sharing transfers;Bevételmegosztási transzferek;0
+fpm;transfer;2.1;FPM / FPE / IPI-EE;FPM / FPE / IPI-EE;FPM / FPE / IPI-EE;0
+funds;transfer;2.2;Fundos Constitucionais;Constitutional funds;Alkotmányos alapok;0
+fundsGross;funds;2.2.1;Repasse Total;Gross transfers;Bruttó átutalások;0
+fundsSurplus;funds;2.2.2;Superávit dos Fundos;Fund surplus (offset);Az alapok többlete (ellentételezés);0
+educationTransfer;transfer;2.3;Contribuição do Salário Educação;Education payroll contribution;Oktatási bérjárulék átutalása;0
+resourceTransfer;transfer;2.4;Exploração de Recursos Naturais;Natural resource transfers;Természeti erőforrások bevételeinek átutalása;0
+cideTransfer;transfer;2.5;CIDE - Combustíveis;CIDE fuels;CIDE – üzemanyagok;0
+otherTransfer;transfer;2.6;Demais transferências;Other transfers;Egyéb transzferek;0
+benefits;;4.1;Benefícios Previdenciários;Social security benefits;Társadalombiztosítási ellátások;0
+urbanBenefits;benefits;4.1.1;Benefícios Previdenciários - Urbano;Urban social security benefits;Városi társadalombiztosítási ellátások;0
+ruralBenefits;benefits;4.1.2;Benefícios Previdenciários - Rural;Rural social security benefits;Vidéki társadalombiztosítási ellátások;0
+payroll;;4.2;Pessoal e Encargos Sociais;Personnel and social charges;Személyi kiadások és járulékok;0
+mandatory;;4.3;Outras Despesas Obrigatórias;Other mandatory expenditure;Egyéb kötelező kiadások;0
+unemployment;mandatory;4.3.01;Abono e Seguro Desemprego;Wage bonus and unemployment insurance;Bérkiegészítés és munkanélküli-ellátás;0
+abono;unemployment;4.3.01.1;Abono;Wage bonus;Bérkiegészítés;0
+insurance;unemployment;4.3.01.2;Seguro Desemprego;Unemployment insurance;Munkanélküli-ellátás;0
+anistia;mandatory;4.3.02;Anistiados;Amnesty payments;Amnesztiához kapcsolódó kifizetések;0
+aidStates;mandatory;4.3.03;Apoio Financeiro a Estados e Municípios;Financial support to states and municipalities;Államok és önkormányzatok pénzügyi támogatása;0
+special;mandatory;4.3.04;Benefícios de Legislação Especial e Indenizações;Special statutory benefits and compensation;Különleges jogszabályi ellátások és kártérítések;0
+bpc;mandatory;4.3.05;Benefícios de Prestação Continuada da LOAS/RMV;LOAS/RMV continuous assistance benefits;LOAS/RMV – tartós szociális ellátások;0
+fgtsExp;mandatory;4.3.06;Complemento para o FGTS;FGTS supplement;FGTS-kiegészítés;0
+extraordinary;mandatory;4.3.07;Créditos Extraordinários;Extraordinary appropriations;Rendkívüli költségvetési előirányzatok;0
+rgpsComp;mandatory;4.3.08;Compensação ao RGPS pelas Desonerações da Folha;RGPS payroll tax relief compensation;Az RGPS kompenzációja a bérjárulék-kedvezmények miatt;0
+currency;mandatory;4.3.09;Fabricação de Cédulas e Moedas;Currency production;Bankjegyek és érmék előállítása;0
+fundeb;mandatory;4.3.10;FUNDEB (Complementação da União);FUNDEB federal supplement;FUNDEB – szövetségi hozzájárulás;0
+df;mandatory;4.3.11;Fundo Constitucional DF (Custeio e Capital);Federal District constitutional fund;A szövetségi körzet alkotmányos alapja;0
+branches;mandatory;4.3.12;Legislativo/Judiciário/MPU/DPU (Custeio e Capital);Legislature/Judiciary/MPU/DPU;Törvényhozás, igazságszolgáltatás, MPU és DPU;0
+kandir;mandatory;4.3.13;Lei Kandir e LC 176/2020;Kandir Law and LC 176/2020;Kandir-törvény és LC 176/2020;0
+judicial;mandatory;4.3.14;Sentenças Judiciais e Precatórios (Custeio e Capital);Court judgments and payments (OCC);Bírósági ítéletek és fizetési kötelezettségek;0
+subsidies;mandatory;4.3.15;Subsídios, Subvenções e Proagro;Subsidies, grants and Proagro;Támogatások és Proagro;0
+credit;subsidies;4.3.15.1;Operações Oficiais de Crédito e Reordenamento de Passivos;Official credit and liability restructuring;Állami hitelműveletek és kötelezettségek átrendezése;0
+agriCurrent;credit;4.3.15.1.1;Equalização de custeio agropecuário;Agricultural operating credit subsidy;Mezőgazdasági működési hiteltámogatás;0
+agriInvest;credit;4.3.15.1.2;Equalização de investimento rural e agroindustrial;Rural investment credit subsidy;Vidéki és agráripari beruházási hiteltámogatás;0
+agriPrice;credit;4.3.15.1.3;Política de preços agrícolas;Agricultural price policy;Mezőgazdasági árpolitika;0
+priceLoan;agriPrice;4.3.15.1.3.1;Equalização Empréstimo do Governo Federal;Federal loan subsidy;Szövetségi hitel kamattámogatása;0
+priceBuy;agriPrice;4.3.15.1.3.2;Equalização Aquisições do Governo Federal;Federal acquisition subsidy;Szövetségi beszerzések támogatása;0
+priceGuarantee;agriPrice;4.3.15.1.3.3;Garantia à Sustentação de Preços;Price support guarantee;Ártámogatási garancia;0
+pronaf;credit;4.3.15.1.4;Pronaf;Pronaf;Pronaf;0
+pronafLoan;pronaf;4.3.15.1.4.1;Equalização Empréstimo do Governo Federal;Federal loan subsidy;Szövetségi hitel kamattámogatása;0
+pronafFinance;pronaf;4.3.15.1.4.2;Concessão de Financiamento;Financing;Finanszírozás;0
+pronafBuy;pronaf;4.3.15.1.4.3;Aquisição;Acquisition;Beszerzés;0
+proex;credit;4.3.15.1.5;Proex;Proex;Proex;0
+proexLoan;proex;4.3.15.1.5.1;Equalização Empréstimo do Governo Federal;Federal loan subsidy;Szövetségi hitel kamattámogatása;0
+proexFinance;proex;4.3.15.1.5.2;Concessão de Financiamento;Financing;Finanszírozás;0
+pesa;credit;4.3.15.1.6;Programa especial de saneamento de ativos (PESA);Asset restructuring programme (PESA);PESA – eszközrendezési program;0
+alcohol;credit;4.3.15.1.7;Álcool;Alcohol;Alkohol;0
+cocoa;credit;4.3.15.1.8;Cacau;Cocoa;Kakaó;0
+psh;credit;4.3.15.1.9;Programa de subsídio à habitação de interesse social (PSH);Social housing subsidy (PSH);Szociális lakhatási támogatás (PSH);0
+securitization;credit;4.3.15.1.10;Securitização da dívida agrícola;Agricultural debt securitisation;Mezőgazdasági adósság értékpapírosítása;0
+land;credit;4.3.15.1.11;Fundo da terra / INCRA;Land fund / INCRA;Földalap / INCRA;0
+funcafe;credit;4.3.15.1.12;Funcafé;Funcafé;Funcafé;0
+revitaliza;credit;4.3.15.1.13;Revitaliza;Revitaliza;Revitaliza;0
+psi;credit;4.3.15.1.14;Programa de Sustentação ao Investimento - PSI;Investment support programme (PSI);PSI – beruházástámogatási program;0
+microcredit;credit;4.3.15.1.15;Operações de Microcrédito Produtivo Orientado;Productive microcredit;Célzott mikrohitelezés;0
+disabilityCredit;credit;4.3.15.1.16;Operações de crédito destinadas a pessoas com deficiência;Credit for persons with disabilities;Fogyatékossággal élők hiteltámogatása;0
+fnd;credit;4.3.15.1.17;Fundo Nacional de Desenvolvimento;National development fund;Nemzeti fejlesztési alap;0
+fsa;credit;4.3.15.1.18;Fundo Setorial Audiovisual;Audiovisual sector fund;Audiovizuális ágazati alap;0
+emgea;credit;4.3.15.1.19;Capitalização à Emgea;Emgea capitalisation;Emgea tőkejuttatása;0
+itaipu;credit;4.3.15.1.20;Subv. Parcial à Remun. por Cessão de Energia Elétrica de Itaipu;Itaipu electricity subsidy;Itaipu villamosenergia-támogatás;0
+econSub;credit;4.3.15.1.21;Subvenções Econômicas;Economic subsidies;Gazdasági támogatások;0
+regional;credit;4.3.15.1.22;Equalização dos Fundos FDA/FDNE/FDCO;Regional fund subsidies;FDA/FDNE/FDCO regionális alapok támogatása;0
+sudene;credit;4.3.15.1.23;Sudene;Sudene;Sudene;0
+recovery;credit;4.3.15.1.24;Receitas de Recuperação de Subvenções;Subsidy recoveries;Támogatások visszatérülése;0
+proagro;subsidies;4.3.15.2;Proagro;Proagro;Proagro;0
+pnafe;subsidies;4.3.15.3;PNAFE;PNAFE;PNAFE;0
+otherSub;subsidies;4.3.15.4;Demais Subsídios e Subvenções;Other subsidies and grants;Egyéb támogatások;0
+ana;mandatory;4.3.16;Transferências ANA;ANA transfers;ANA-transzferek;0
+aneel;mandatory;4.3.17;Transferências Multas ANEEL;ANEEL fine transfers;ANEEL-bírságok átutalása;0
+fies;mandatory;4.3.18;Impacto Primário do FIES;FIES primary impact;A FIES elsődleges egyenlegre gyakorolt hatása;0
+campaign;mandatory;4.3.19;Financiamento de Campanha Eleitoral;Election campaign funding;Választási kampányfinanszírozás;0
+otherMandatory;mandatory;4.3.20;Demais;Other mandatory expenditure;Egyéb kötelező kiadások;0
+cde;otherMandatory;4.3.20.1;Auxílio CDE;CDE support;CDE-támogatás;0
+agreements;otherMandatory;4.3.20.2;Convênios;Agreements;Megállapodások;0
+donations;otherMandatory;4.3.20.3;Doações;Donations;Adományok;0
+fda;otherMandatory;4.3.20.4;FDA/FDNE;FDA/FDNE;FDA/FDNE;0
+contingency;otherMandatory;4.3.20.5;Reserva de Contingência;Contingency reserve;Vésztartalék;0
+fossil;otherMandatory;4.3.20.6;Ressarcimento Est./Mun. Combustíveis Fósseis;State/municipal fossil fuel compensation;Állami és önkormányzati üzemanyag-kompenzáció;0
+executive;;4.4;Despesas do Executivo sujeitas à programação financeira;Executive expenditure under financial programming;Pénzügyi ütemezés alá eső végrehajtói kiadások;0
+flowControlled;executive;4.4.1;Obrigatórias com Controle de Fluxo;Mandatory with flow controls;Folyósítási kontroll alá eső kötelező kiadások;0
+staffBenefits;flowControlled;4.4.1.1;Benefícios a servidores públicos;Civil service benefits;Közszolgálati juttatások;0
+bolsa;flowControlled;4.4.1.2;Bolsa Família e Auxílio Brasil;Bolsa Família and Auxílio Brasil;Bolsa Família és Auxílio Brasil;0
+healthM;flowControlled;4.4.1.3;Saúde (controle de fluxo);Health (flow-controlled);Egészségügy (kötelező);0
+educationM;flowControlled;4.4.1.4;Educação (controle de fluxo);Education (flow-controlled);Oktatás (kötelező);0
+otherM;flowControlled;4.4.1.5;Demais obrigatórias com controle de fluxo;Other flow-controlled spending;Egyéb kötelező kiadások;0
+discretionary;executive;4.4.2;Discricionárias;Discretionary expenditure;Diszkrecionális kiadások;0
+healthD;discretionary;4.4.2.1;Saúde (discricionárias);Health (discretionary);Egészségügy (diszkrecionális);0
+educationD;discretionary;4.4.2.2;Educação (discricionárias);Education (discretionary);Oktatás (diszkrecionális);0
+defense;discretionary;4.4.2.3;Defesa;Defence;Honvédelem;0
+transport;discretionary;4.4.2.4;Transporte;Transport;Közlekedés;0
+admin;discretionary;4.4.2.5;Administração;Administration;Közigazgatás;0
+science;discretionary;4.4.2.6;Ciência e Tecnologia;Science and technology;Tudomány és technológia;0
+security;discretionary;4.4.2.7;Segurança Pública;Public security;Közbiztonság;0
+assistance;discretionary;4.4.2.8;Assistência Social;Social assistance;Szociális ellátás;0
+otherD;discretionary;4.4.2.9;Demais discricionárias;Other discretionary spending;Egyéb diszkrecionális kiadások;0
