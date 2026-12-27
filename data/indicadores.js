@@ -21,8 +21,8 @@ const INDICATORS = [
   },
   {
     "id": "fx",
-    "valor": 5.6807,
-    "data_referencia": "18/12/2026",
+    "valor": 5.6779,
+    "data_referencia": "24/12/2026",
     "unidade": "BRL/USD",
     "fonte": "BCB SGS 1",
     "url": "https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario"
