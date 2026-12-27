@@ -1,135 +1,116 @@
-# Fiscal Observatory — versão 0.6
+# Fiscal Observatory
 
-Versão candidata à publicação do Fiscal Observatory (fiscalobservatory.org). Projeto independente,
-sem vínculo institucional. Todos os números de referência são separados das hipóteses.
+**An interactive exploration of Brazil's public finances**
 
-## Abrir no computador
+[Visit the live dashboard — fiscalobservatory.org](https://fiscalobservatory.org/) · [Methodology](https://fiscalobservatory.org/metodologia.html)
 
-1. Extraia o ZIP inteiro, mantendo a estrutura de pastas.
-2. Abra `index.html` com o navegador (duplo clique). Não é necessário servidor, internet,
-   npm ou instalação. A internet é necessária somente para abrir os links das fontes.
-3. Selecione PT, EN ou HU; o húngaro é preliminar, sujeito à revisão linguística.
-4. Clique em Simular para ativar os controles. A dívida observada permanece histórica;
-   a linha tracejada representa o cenário-base e a linha tracejada vermelha o cenário
-   alterado. Em telas largas os gráficos ficam fixos durante a rolagem dos controles.
-5. No rodapé, abra os links para a metodologia e para o contato. O endereço
-   contact@fiscalobservatory.org está reservado como endereço de contato no HTML;
-   é necessário criar a caixa postal e configurar seus registros DNS antes de usá-lo.
-   A visão SIOP foi retirada desta versão; permanece integralmente na versão 0.5.
+**Conceived and directed by Luis Felipe Paulinyi**  
+First published in December 2026. An independent project, not an official government publication.
 
-## Arquitetura
+## Motivation
 
-| Caminho | Função |
-|---|---|
-| index.html | Painel principal; HTML indentado e comentado |
-| metodologia.html | Metodologia e fontes em três idiomas, com conciliação calculada |
-| css/metodologia.css | Estilo da página metodológica |
-| js/metodologia.js | Seleção de idioma e tabela de conferência reproduzível |
-| css/style.css | Estilo geral, tabelas e componentes |
-| css/dashboard.css | Layout dos painéis, indicadores e comportamento durante simulação |
-| js/translations.js | Textos PT/EN/HU |
-| js/model.js | Conciliação RTN/BCB; dinâmica da dívida e cálculo anual independente da interface |
-| js/app.js | Estado, visualizações, controles e eventos |
-| data/*.csv | Fontes de trabalho editáveis e auditáveis |
-| data/*.js | Cópias geradas dos CSV, para leitura offline pelo navegador |
-| tools/validar-dados.py | Teste de consistência interna sem modificar os arquivos |
-| tools/gerar-dados.py | Validação e geração dos arquivos JS |
+How much revenue does the Brazilian government collect? Where does that money go? How do deficits, interest costs and economic growth affect public debt? What might happen if the government collected more of a particular tax or reduced a category of expenditure?
 
-## Alimentar e conferir os dados no Excel
+Drawing on my professional experience in tax administration and fiscal policy analysis, I wanted to make these questions easier to explore through an accessible, interactive visualization. I developed and launched the first version in less than a week, with the assistance of generative AI, as a demonstration of initiative for my application to Yale's Tobin Pre-Doctoral Fellows Program, with particular interest in The Budget Lab.
 
-Os CSV têm codificação UTF-8 com BOM, separador ponto e vírgula e vírgula decimal;
-valores em R$ milhões, salvo unidades expressas no cabeçalho. Não use separadores
-de milhares. Campo vazio significa ausência, não zero. Preserve os nomes de arquivos,
-colunas, IDs e códigos; preserve zeros significativos de códigos ao importar como texto.
+The Observatory brings together publicly available fiscal statistics, a visual representation of government financial flows and a simplified scenario model. It is intended as an exploratory and educational tool for citizens, students, researchers and anyone interested in fiscal policy.
 
-O navegador não executa Python. Para atualizar os dados, após editar os CSV, execute
-na pasta do projeto (requer Python 3, somente biblioteca padrão):
+## What the dashboard shows
 
+| Feature | Meaning |
+| --- | --- |
+| **Revenue and expenditure (Sankey diagram)** | Shows how federal primary revenue is collected and allocated, including transfers, expenditure categories, nominal interest and financing needs. Expandable categories reveal the composition of revenue and expenditure. |
+| **Primary balance** | The difference between net primary revenue and primary expenditure, before nominal interest. |
+| **Nominal balance** | The primary balance adjusted for methodological differences between Treasury and Central Bank statistics and for nominal interest. A deficit implies a financing requirement. |
+| **Public debt** | Historical net debt of the federal government and Central Bank and gross debt of general government, both expressed relative to GDP. These measures have different institutional coverage and accounting concepts. |
+| **Fiscal simulator** | Allows users to change selected revenue and expenditure amounts and observe the resulting change in the fiscal balance. Essential mode uses broad categories; Advanced mode exposes individual revenue and expenditure items. The official observations remain unchanged. |
+| **Debt trajectory** | Compares the observed history with illustrative future paths for the net-debt-to-GDP ratio, under different fiscal and macroeconomic assumptions. |
+| **Economic indicators** | Places the fiscal results in context using the Selic policy rate, the tax burden relative to GDP and the BRL/USD exchange rate. Each indicator has its own reference date. |
+| **Time series** | Shows the evolution of Treasury revenue, expenditure and fiscal balances through time. Monthly, year-to-date, trailing-twelve-month and completed calendar-year views are available, in current or inflation-adjusted prices. |
+
+The interface is available in Portuguese, English and Hungarian. The Hungarian translation is preliminary.
+
+## Fiscal methodology
+
+The dashboard combines two complementary official perspectives:
+
+- **National Treasury (STN) — Resultado do Tesouro Nacional (RTN):** above-the-line primary revenue and expenditure of the central government, based principally on Tables 1.2 and 1.2-A.
+- **Central Bank of Brazil (BCB):** below-the-line fiscal balances, nominal interest and debt statistics, including SGS series 4606 (nominal interest), 4639 (primary financing requirement) and 4573 (nominal financing requirement).
+
+The two statistical frameworks do not necessarily produce identical primary balances. Rather than treating them as interchangeable, the Observatory explicitly displays a reconciliation item.
+
+With surpluses expressed as positive amounts:
+
+```text
+RTN primary balance = net primary revenue − primary expenditure
+
+Reconciliation adjustment = BCB primary balance − official RTN primary balance
+
+Nominal balance = RTN primary balance + reconciliation adjustment − nominal interest
 ```
-python tools/validar-dados.py
-python tools/gerar-dados.py
+
+Nominal interest is recorded on an accrual basis in the BCB statistics. It is not the same as cash debt service, and repayment or refinancing of debt principal is not treated as expenditure in the nominal fiscal balance.
+
+The full definitions, sources and reconciliation are available on the [methodology page](https://fiscalobservatory.org/metodologia.html).
+
+## Scenario analysis and debt dynamics
+
+The simulator is designed to help users understand how fiscal choices interact with debt dynamics. Revenue and expenditure adjustments change the reference primary balance. The debt model combines this balance with assumptions about real GDP growth, the GDP deflator and the effective nominal cost of debt.
+
+The simplified annual debt equation is:
+
+```text
+g = (1 + real GDP growth) × (1 + GDP deflator growth) − 1
+
+d[t] = ((1 + i) / (1 + g)) × d[t−1] − p[t]
 ```
 
-No Windows, caso o comando seja `py`: `py tools\gerar-dados.py`.
-Depois reabra a página. Os JS contêm comentários e são gerados automaticamente.
-Essa etapa evita restrições do navegador ao ler CSV em páginas file://; não exige
-backend. No GitHub Pages, basta publicar a pasta completa com os JS regenerados.
+Here, d is net debt relative to GDP, i is the effective nominal cost of debt, g is nominal GDP growth, and p is the primary surplus relative to GDP. The model uses fractions consistently within this equation. It is anchored to the observed net debt and the fiscal flows of the preceding twelve months, rather than annualizing a single monthly observation.
 
-Para adicionar um mês, acrescente linhas em rtn-mensal.csv e rtn-historico.csv
-e a linha correspondente no bcb-mensal.csv. Atualize as referências das edições,
-links e comentários de geração e a data da base real em metodologia.html e nas
-traduções quando trocar a fonte. Caso os valores oficiais históricos
-sejam revisados, atualize o histórico completo afetado. Não altere os JS gerados
-manualmente. O validador rejeita diferenças de conciliação, datas faltantes e alguns
-campos inválidos, mas não prova autenticidade nem substitui a conferência às fontes.
+The historical gross-debt measure is provided for comparison, but is not projected by this version of the model.
 
-### Dicionário de bases
+## Data and transparency
 
-| CSV | Conteúdo |
-|---|---|
-| rtn-rubricas.csv | ID estável, pai, código RTN, três nomes de exibição, indicação de ajuste residual. Não ajuste valores aqui. |
-| rtn-mensal.csv | Uma linha por mês, uma coluna por ID de rubrica da tabela 1.2; governo central, preços correntes, R$ milhões. |
-| rtn-historico.csv | Totais oficiais de controle (gross, transfer, net, expense, balance) e séries históricas nominais e reais (IPCA, preços out/2026) de indicadores selecionados da 1.2/1.2-A. |
-| bcb-mensal.csv | Uma linha por mês; estoque de dívida, razão dívida/PIB, juros nominais, NFSP primária e nominal, PIB acumulado 12 meses. O código SGS está no nome da coluna. |
-| indicadores.csv | ID, valor, data, unidade, instituição e URL da observação. |
+The project uses public statistical sources. The repository separates the underlying data from the model and interface to make the calculations easier to inspect.
 
-## Fontes e recortes desta versão
+| Dataset | Source and purpose |
+| --- | --- |
+| `data/rtn-mensal.csv` | Monthly primary revenue and expenditure, National Treasury |
+| `data/rtn-rubricas.csv` | Classification and hierarchy of the Treasury's fiscal categories |
+| `data/rtn-historico.csv` | Historical fiscal aggregates and selected time series |
+| `data/bcb-mensal.csv` | Central Bank debt stocks, fiscal balances, interest and nominal GDP |
+| `data/indicadores.csv` | Macroeconomic indicators, dates, units and source references |
 
-- RTN: série histórica outubro/2026, edição 27/11/2026, janeiro/2020 a outubro/2026.
-  Arquivo fornecido: `serie_historica_out26.xlsx`. Boletim:
-  https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/10
-- Banco Central: SGS, consulta em 19/12/2026. Dezembro/2006 a outubro/2026.
-  4468 (DL federal + BC em milhões), 4503 (DL em % PIB), 13762 (DBGG em % PIB),
-  4606 (juros nominais federal + BC), 4639 (NFSP primária federal + BC),
-  4573 (NFSP nominal federal + BC), 4382 (PIB nominal acumulado em 12 meses).
-  432 (meta Selic) e 1 (câmbio venda) com observações de 18/12/2026.
-  https://www.bcb.gov.br/estatisticas/estatisticasfiscais
-  https://dadosabertos.bcb.gov.br/ (pesquisar pelo código SGS).
-- Carga tributária: estimativa STN do governo geral para 2025 (32,40% PIB),
-  não a publicação anual da RFB. Referência em indicadores.csv.
-As séries estão sujeitas a revisão, e os recortes e conceitos podem divergir.
-Os cartões de indicadores exibem sua própria data, não necessariamente a data de
-encerramento RTN. Os CSV desta versão são o snapshot local; não há atualização automática.
+Official sources: [National Treasury — RTN](https://www.tesourotransparente.gov.br/publicacoes/boletim-resultado-do-tesouro-nacional-rtn/2026/10), [Central Bank — fiscal statistics](https://www.bcb.gov.br/estatisticas/estatisticasfiscais) and [BCB Open Data](https://dadosabertos.bcb.gov.br/). The general-government tax-burden indicator uses the National Treasury estimate documented in the dataset.
 
-## Metodologia
+The CSV files contain the reference data; corresponding JavaScript files provide a browser-readable representation of the same data. The model is separated from the user interface in `js/model.js`. The current release is based on a dated data snapshot, not an automatically updated feed.
 
-### Fluxo RTN + BCB
+## Authorship and use of artificial intelligence
 
-O RTN mede receitas e despesas primárias acima da linha. O BCB publica juros e
-resultados abaixo da linha, com sinal de déficit positivo. Para conciliar:
+I conceived the Fiscal Observatory, defined its purpose and scope, and directed its development. My contribution draws on my experience in Brazilian tax administration and the analysis of tax and fiscal policies. Specifically, I:
 
-- Resultado primário RTN = receita líquida − despesa primária.
-- Ajuste = resultado primário BCB (superávit positivo) − primário RTN de referência.
-- Resultado nominal = primário RTN (oficial ou simulado) + ajuste − juros nominais BCB.
+- identified the fiscal questions the dashboard should address;
+- selected the public statistical sources, fiscal aggregates and relevant economic indicators;
+- specified the conceptual organization of revenue, expenditure, nominal interest and debt;
+- identified the need to reconcile Treasury and Central Bank results and distinguish primary and nominal balances;
+- defined the interactive scenario-analysis requirements and the connection between fiscal choices and future debt trajectories;
+- reviewed the visualizations, questioned the treatment of key fiscal variables, and directed successive revisions of the prototype.
 
-A necessidade de financiamento não é arrecadação tributária. Amortização de
-principal/refinanciamento não é despesa no resultado nominal. Os fluxos BCB de juros
-nominais são apropriações por competência, não serviço da dívida pago em caixa.
+I used **ChatGPT (OpenAI)** as a development assistant. The AI assisted with the elaboration of the computational approach, implementation of the HTML, CSS and JavaScript, data transformations and consistency checks, visualizations, documentation, and translation. I reviewed the results iteratively and made the substantive decisions about the project's direction and fiscal interpretation.
 
-### Projeção de dívida
+This project is therefore an example of **AI-assisted development under subject-matter direction**, not a claim that I independently wrote every line of the code. It is distinct from the historical, independently authored programming samples in my other repositories.
 
-A base é a dívida líquida federal + BC, coerente com os fluxos BCB acima.
-A dívida bruta do governo geral pode ser consultada no histórico, mas não é
-projetada por este modelo (inclui outros entes e passivos).
+## Limitations and future development
 
-O modelo usa sempre os 12 meses observados até o fim escolhido, inclusive se o
-Sankey estiver em base mensal ou acumulada no ano. Não transforma um mês em doze.
-Variações nas rubricas primárias ajustam o primário de referência BCB, com a
-hipótese de uma proporção primário/PIB constante ao longo do horizonte.
+The model is a preliminary educational and analytical prototype, not an official forecast or a full behavioral, macroeconomic or microsimulation model.
 
-`g = (1 + crescimento real) * (1 + deflator) - 1`
+- The sliders change revenue and expenditure amounts, not statutory tax rates. Behavioral responses, tax-base elasticities and distributional effects are not modeled.
+- Debt projections assume a constant primary balance as a share of GDP and simplified interest and growth dynamics. They omit valuation and other stock-flow adjustments.
+- Observed tax burden is an indicator, not yet an endogenous projection.
+- The data and methodology remain subject to further verification and revision; the displayed historical series may also be revised by their original publishers.
+- Potential future work includes more detailed expenditure and tax-policy modeling, reconciled tax-burden projections, behavioral responses and automated updates.
 
-`d[t] = ((1+i)/(1+g)) * d[t-1] - p[t]`
+Feedback, criticism and suggestions are welcome.
 
-`d` é dívida líquida/PIB, `i` custo nominal aproximado e `p` resultado primário/PIB
-(superávit positivo). Valores em frações na fórmula. O custo inicial é calibrado
-por juros nominais acumulados em 12 meses / estoque líquido no início desse período.
-Crescimento real padrão de 2% e deflator de 4% são hipóteses, não dados oficiais.
-Horizonte padrão: 10 anos; alternativas 5 e 20. Sem ajustes patrimoniais, sem
-elasticidades, sem comportamento de agentes e sem realimentação macroeconômica.
-A carga tributária ainda é um indicador observado; sua projeção requer conciliação
-do perímetro da arrecadação do governo geral com os tributos afetados pelo cenário.
-
-Os percentuais de arrecadação/despesa modificam valores, não alíquotas legais.
-Simulações não alteram os CSV nem os dados de referência. Os resultados são
-ilustrativos, não previsões oficiais, recomendações ou avaliação de políticas.
+**Luis Felipe Paulinyi**  
+[contact@fiscalobservatory.org](mailto:contact@fiscalobservatory.org)
